@@ -1,0 +1,65 @@
+name: Release VSIX
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Publish VSIX Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Resolve release tag and align package version
+        id: meta
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            VER="${TAG#v}"
+            npm version "${VER}" --no-git-tag-version --allow-same-version
+          else
+            VER=$(node -p "require('./package.json').version")
+            TAG="v${VER}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+
+      - name: Typecheck, bundle, and package VSIX
+        run: npm run package
+
+      - name: Locate packaged VSIX
+        id: artifact
+        shell: bash
+        run: |
+          VSIX="md2onenote-${{ steps.meta.outputs.version }}.vsix"
+          test -f "${VSIX}"
+          echo "vsix=${VSIX}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.tag }}
+          files: ${{ steps.artifact.outputs.vsix }}
+          generate_release_notes: true
+          body: |
+            ### Quick Install / 快速安装
+            - **EN**: Download **`${{ steps.artifact.outputs.vsix }}`** from **Assets** below → Open VS Code **Extensions (`Ctrl+Shift+X`)** → **`...`** → **`Install from VSIX...`**
+            - **中文**：在下方 **Assets** 下载 **`${{ steps.artifact.outputs.vsix }}`** → 打开 VS Code **扩展 (`Ctrl+Shift+X`)** → 右上角 **`...`** → **`从 VSIX 安装...`**
