@@ -1,0 +1,106 @@
+{
+  "name": "md2onenote",
+  "displayName": "%ext.displayName%",
+  "description": "%ext.description%",
+  "version": "1.0.3",
+  "publisher": "local-tools",
+  "license": "MIT",
+  "l10n": "./l10n",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters"
+  ],
+  "keywords": [
+    "markdown",
+    "onenote",
+    "clipboard",
+    "rich text",
+    "html"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "md2onenote.copyEditor",
+        "title": "%cmd.copyEditor.title%",
+        "category": "%cmd.category%",
+        "icon": {
+          "light": "images/onenote-light.svg",
+          "dark": "images/onenote-dark.svg"
+        }
+      },
+      {
+        "command": "md2onenote.copyClipboard",
+        "title": "%cmd.copyClipboard.title%",
+        "category": "%cmd.category%"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "md2onenote.copyEditor",
+          "when": "editorLangId == markdown",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "md2onenote.copyEditor",
+          "when": "editorLangId == markdown",
+          "group": "9_cutcopypaste@99"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "md2onenote.copyEditor",
+          "when": "resourceExtname == .md || resourceExtname == .markdown",
+          "group": "5_cutcopypaste@99"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "md2onenote.copyEditor",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c",
+        "when": "editorLangId == markdown"
+      }
+    ],
+    "configuration": {
+      "title": "%config.title%",
+      "properties": {
+        "md2onenote.maxImageWidth": {
+          "type": "number",
+          "default": 760,
+          "description": "%config.maxImageWidth.description%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --minify",
+    "build:test": "esbuild src/converter.ts src/clipboard.ts --bundle --outdir=dist --format=cjs --platform=node --target=node18",
+    "test": "npm run build:test && node --test test/converter.test.mjs",
+    "package": "vsce package --no-dependencies --allow-missing-repository --no-rewrite-relative-links"
+  },
+  "dependencies": {
+    "highlight.js": "^11.12.0",
+    "markdown-it": "^15.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/vscode": "~1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

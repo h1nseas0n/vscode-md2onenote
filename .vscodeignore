@@ -1,0 +1,9 @@
+.vscode/**
+src/**
+test/**
+node_modules/**
+dist/converter.js
+dist/clipboard.js
+tsconfig.json
+*.tsbuildinfo
+*.vsix
