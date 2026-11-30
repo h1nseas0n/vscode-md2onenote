@@ -1,0 +1,12 @@
+{
+  "{0} (Selection)": "{0} (选中片段)",
+  "Please open a Markdown file first, or run 'Convert Clipboard Markdown to Rich Text'.": "请先打开一个 Markdown 文件，或使用“转换剪贴板中的 Markdown 为富文本”命令。",
+  "The current content is empty; there is no Markdown text to convert.": "当前内容为空，没有可转换的 Markdown 文本。",
+  "$(check) Copied [{0}] as OneNote rich text": "$(check) 已复制 [{0}] 为 OneNote 富文本",
+  "Converted [{0}] to OneNote rich text. Press Ctrl+V in OneNote to paste.": "已将 [{0}] 转为 OneNote 富文本，切到 OneNote 按 Ctrl+V 即可粘贴。",
+  "Failed to copy to OneNote: {0}": "复制到 OneNote 失败: {0}",
+  "The clipboard is empty. Please copy some Markdown text first.": "当前剪贴板为空，请先复制一段 Markdown 文本。",
+  "$(check) Converted clipboard Markdown to OneNote rich text": "$(check) 已将剪贴板 Markdown 转为 OneNote 富文本",
+  "Converted clipboard Markdown to OneNote rich text. Press Ctrl+V in OneNote to paste.": "已将剪贴板中的 Markdown 转为 OneNote 富文本，切到 OneNote 按 Ctrl+V 即可粘贴。",
+  "Failed to convert clipboard Markdown: {0}": "转换剪贴板 Markdown 失败: {0}"
+}

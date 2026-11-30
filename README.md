@@ -1,0 +1,85 @@
+<h1 id="english">Markdown to OneNote (Rich Text)</h1>
+
+English · [中文](#zh-cn)
+
+Convert Markdown documents, editor selections, or clipboard text in VS Code into **OneNote Desktop**-optimized rich text (`CF_HTML`) with one click. Runs 100% locally and offline—no administrator privileges or external tools required. Menus, commands, and notifications automatically follow your VS Code display language (**English** and **简体中文**).
+
+## Key Features
+
+- **Boxed Syntax-Highlighted Code Blocks**: Wraps fenced code blocks in a `1×1` light-gray table cell (solving OneNote's limitation of stripping `<pre>` backgrounds) with built-in `highlight.js` inline syntax highlighting and `Consolas + Microsoft YaHei` hybrid fonts.
+- **Local Image Resolution & Auto-Scaling**: Resolves relative image paths (e.g., `image/xxx.png`) and VS Code preview URLs into local `file:///` URIs, proportionally scaling oversized images down to `760px` (configurable via `md2onenote.maxImageWidth`).
+- **Styled Tables & Blockquote Callouts**: Renders clean borders, header shading, and zebra striping for Markdown tables; converts `> blockquotes` into light-blue callout boxes.
+- **Inline Math & Task Lists**: Formats common inline math expressions (such as `$O(N)$`, `$B \ll N$`, superscripts, and subscripts) and `- [ ]` / `- [x]` checkboxes, while preventing OneNote from tinting list bullets with inline code/bold styles.
+- **Clean Paste Without Source Footer**: Generates UTF-8 `CF_HTML` without `SourceURL`, so OneNote will not append `From: file:///...` at the bottom.
+
+## Usage
+
+1. **Editor Title Bar Button**: Open any `.md` file and click the purple **OneNote icon** in the top-right editor toolbar.
+2. **Copy Selection or Full Document**: Select any section in a `.md` editor (or leave unselected for the entire file) -> **Right-click -> `Copy to OneNote (Rich Text)`**.
+3. **Keyboard Shortcut**: Press **`Ctrl + Alt + C`** (`Cmd + Alt + C` on macOS) inside a `.md` editor.
+4. **Explorer Context Menu**: Right-click any `.md` file in the Explorer sidebar -> **`Copy to OneNote (Rich Text)`**.
+5. **Convert Clipboard Markdown**: Open the Command Palette (`Ctrl + Shift + P`) and run **`Markdown -> OneNote: Convert Clipboard Markdown to Rich Text`**.
+
+Then switch to OneNote and press **`Ctrl + V`** to paste.
+
+## Configuration
+
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `md2onenote.maxImageWidth` | `760` | Maximum width (in pixels) for local images when pasting into OneNote. Larger images are scaled down proportionally. |
+
+## Installation & Development
+
+- **Install from VSIX**: Open **Extensions (`Ctrl + Shift + X`)** -> **`...`** -> **`Install from VSIX...`** and select the `.vsix` file.
+- **Build & Package**:
+  ```powershell
+  npm test          # Run unit tests
+  npm run package   # Bundle and package into .vsix
+  ```
+
+<br>
+
+---
+
+<h1 id="zh-cn">Markdown to OneNote (富文本复制)</h1>
+
+[English](#english) · 中文
+
+一键将 VS Code 中的 Markdown 文档、选中片段或剪贴板文本转换为专为 **Windows 桌面版 OneNote** 优化的富文本（`CF_HTML`）。纯本地离线转换，无需管理员权限，无需安装第三方外部工具。插件菜单、命令与提示信息自动跟随 VS Code 界面语言（支持 **English** 与 **简体中文**）。
+
+## 核心特性
+
+- **代码块完美带框高亮**：自动将代码块包裹为 `1×1` 浅灰底色单格表格（解决 OneNote 吞 `<pre>` 背景色的痛点），内置 `highlight.js` 内联语法高亮，采用 `Consolas + Microsoft YaHei` 混排字体（代码等宽、中文注释清晰）。
+- **本地图片自动解析与自适应缩放**：支持相对路径（如 `image/xxx.png`）与 VS Code 预览路径，自动转为本地 `file:///` 链接，超宽大图自动等比缩放到 `760px`（可在设置中调整 `md2onenote.maxImageWidth`）。
+- **数据表格 & 引用提示框**：自动渲染清晰细边框、浅灰表头与斑马纹；`> 引用` 自动转换为浅蓝底色提示框。
+- **行内公式与任务列表美化**：自动美化 `$O(N)$`、`$B \ll N$` 等常见数学符号与上下标，支持 `- [ ]` / `- [x]` 任务复选框，并修复 OneNote 列表项目符号被行内样式染色的问题。
+- **干净无来源尾巴**：生成的 UTF-8 `CF_HTML` 不附带 `SourceURL`，粘贴到 OneNote 不会出现烦人的 `来自: file:///...`。
+
+## 使用方式
+
+1. **编辑器右上角按钮**：打开任意 `.md` 文件，点击右上角紫色的 **OneNote 图标按钮**。
+2. **局部选中或全文复制**：在 `.md` 编辑器中框选任意段落/表格/代码（未选中时默认复制全文） -> **右键 -> `复制到 OneNote (富文本)`**。
+3. **快捷键**：在 `.md` 文件中按 **`Ctrl + Alt + C`**（macOS 为 `Cmd + Alt + C`）。
+4. **资源管理器右键**：在左侧文件树直接右键 `.md` 文件 -> **`复制到 OneNote (富文本)`**。
+5. **转换剪贴板文本**：按 `Ctrl + Shift + P` 执行 **`Markdown -> OneNote: 转换剪贴板中的 Markdown 为富文本`**。
+
+完成后直接切到 OneNote 按 **`Ctrl + V`** 即可粘贴。
+
+## 配置项
+
+| 配置名 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `md2onenote.maxImageWidth` | `760` | 粘贴到 OneNote 时的本地图片最大宽度（像素），超出将等比缩放以避免撑破页面。 |
+
+## 安装与开发
+
+- **从 VSIX 安装**：打开 VS Code **扩展 (`Ctrl + Shift + X`)** -> 右上角 **`...`** -> **`从 VSIX 安装...`**，选择 `.vsix` 文件即可。
+- **构建与打包**：
+  ```powershell
+  npm test          # 运行单元测试
+  npm run package   # 编译并打包生成 .vsix
+  ```
+
+[↑ Back to English](#english)
+
+

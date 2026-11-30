@@ -1,0 +1,12 @@
+{
+  "{0} (Selection)": "{0} (Selection)",
+  "Please open a Markdown file first, or run 'Convert Clipboard Markdown to Rich Text'.": "Please open a Markdown file first, or run 'Convert Clipboard Markdown to Rich Text'.",
+  "The current content is empty; there is no Markdown text to convert.": "The current content is empty; there is no Markdown text to convert.",
+  "$(check) Copied [{0}] as OneNote rich text": "$(check) Copied [{0}] as OneNote rich text",
+  "Converted [{0}] to OneNote rich text. Press Ctrl+V in OneNote to paste.": "Converted [{0}] to OneNote rich text. Press Ctrl+V in OneNote to paste.",
+  "Failed to copy to OneNote: {0}": "Failed to copy to OneNote: {0}",
+  "The clipboard is empty. Please copy some Markdown text first.": "The clipboard is empty. Please copy some Markdown text first.",
+  "$(check) Converted clipboard Markdown to OneNote rich text": "$(check) Converted clipboard Markdown to OneNote rich text",
+  "Converted clipboard Markdown to OneNote rich text. Press Ctrl+V in OneNote to paste.": "Converted clipboard Markdown to OneNote rich text. Press Ctrl+V in OneNote to paste.",
+  "Failed to convert clipboard Markdown: {0}": "Failed to convert clipboard Markdown: {0}"
+}
