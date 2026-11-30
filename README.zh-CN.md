@@ -1,6 +1,10 @@
 # Markdown to OneNote (富文本复制)
 
-[English](./README.md) · 中文
+[![Latest Release](https://img.shields.io/github/v/release/laker0824/vscode-md2onenote?label=Release&color=7719AA)](https://github.com/laker0824/vscode-md2onenote/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/laker0824/vscode-md2onenote/total?label=Downloads&color=0969da)](https://github.com/laker0824/vscode-md2onenote/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2ea043.svg)](https://github.com/laker0824/vscode-md2onenote/blob/main/LICENSE)
+
+[English](./README.md) · 中文 · [📦 下载最新 .vsix 安装包](https://github.com/laker0824/vscode-md2onenote/releases/latest)
 
 一键将 VS Code 中的 Markdown 文档、选中片段或剪贴板文本转换为专为 **Windows 桌面版 OneNote** 优化的富文本（`CF_HTML`）。纯本地离线转换，无需管理员权限，无需安装第三方外部工具。插件菜单、命令与提示信息自动跟随 VS Code 界面语言（支持 **English** 与 **简体中文**）。
 
@@ -30,9 +34,10 @@
 
 ## 安装与开发
 
-- **从 VSIX 安装**：打开 VS Code **扩展 (`Ctrl + Shift + X`)** -> 右上角 **`...`** -> **`从 VSIX 安装...`**，选择 `.vsix` 文件即可。
+- **从 VSIX 安装**：前往 [**GitHub Releases**](https://github.com/laker0824/vscode-md2onenote/releases/latest) 下载最新 `.vsix` 文件，打开 VS Code **扩展 (`Ctrl + Shift + X`)** -> 右上角 **`...`** -> **`从 VSIX 安装...`** 即可。
 - **构建与打包**：
   ```powershell
   npm test          # 运行单元测试
   npm run package   # 编译并打包生成 .vsix
   ```
+- **自动发版（GitHub Actions）**：推送版本标签（例如 `git tag v1.0.4 && git push --tags`）或在 GitHub Actions 页面手动触发 **Release VSIX** 工作流，即可自动编译打包 `.vsix` 并发布到 GitHub Releases。
