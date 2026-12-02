@@ -170,10 +170,8 @@ async function renderMermaidPng(
   }
 }
 
-async function injectMermaidImage(
-  html: string,
+async function buildMermaidImgTag(
   imagePath: string,
-  id: string,
   altText: string
 ): Promise<string> {
   const fileUri = pathToFileURL(imagePath).href;
@@ -197,9 +195,7 @@ async function injectMermaidImage(
     // ignore sizing failures
   }
 
-  const imgTag =
-    `<img src="${fileUri}" alt="${altText.replace(/"/g, '&quot;')}"${sizeAttrs}/>`;
-  return html.replace(`data-md2onenote-mermaid="${id}"`, imgTag);
+  return `<img src="${fileUri}" alt="${altText.replace(/"/g, '&quot;')}"${sizeAttrs}/>`;
 }
 
 export async function replaceMermaidWithImages(
@@ -237,15 +233,14 @@ export async function replaceMermaidWithImages(
     }
 
     const id = crypto.randomUUID().replace(/-/g, '').slice(0, 12);
-    const placeholder = `<img data-md2onenote-mermaid="${id}"/>`;
     const imagePath = path.join(tempImagesDir, `mermaid-${id}.png`);
 
     try {
       await renderMermaidPng(mmdText, imagePath, browserExecutable);
       const isZh = context.locale.toLowerCase().startsWith('zh');
       const altText = isZh ? 'Mermaid 图表' : 'Mermaid diagram';
-      outHtml = outHtml.replace(fullBlock, placeholder);
-      outHtml = await injectMermaidImage(outHtml, imagePath, id, altText);
+      const imgTag = await buildMermaidImgTag(imagePath, altText);
+      outHtml = outHtml.replace(fullBlock, () => imgTag);
     } catch {
       failedCount++;
     }

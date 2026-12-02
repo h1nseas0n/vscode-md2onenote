@@ -2,7 +2,7 @@
   "name": "md2onenote",
   "displayName": "%ext.displayName%",
   "description": "%ext.description%",
-  "version": "1.0.4",
+  "version": "1.0.6",
   "publisher": "local-tools",
   "license": "MIT",
   "l10n": "./l10n",

@@ -572,7 +572,7 @@ function createOneNoteMarkdownEngine() {
   };
 
   md.renderer.rules.hr = () => {
-    return `<hr style="border: 0; border-top: 1px solid #d0d7de; margin: 10pt 0pt;"/>\n`;
+    return `<hr style="border: 0; border-top: 1px solid #d0d7de; margin: 10pt 0pt;">\n`;
   };
 
   md.renderer.rules.image = (tokens, idx, _opts, rawEnv, self) => {
