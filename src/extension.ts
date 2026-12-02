@@ -3,6 +3,7 @@ import * as path from 'node:path';
 import * as vscode from 'vscode';
 import { DEFAULT_MAX_IMAGE_WIDTH, markdownToOneNoteHtml } from './converter';
 import { writeOneNoteClipboard } from './clipboard';
+import { replaceMermaidWithImages } from './mermaid';
 
 function getMaxImageWidth(): number {
   const configured = vscode.workspace
@@ -68,11 +69,16 @@ export function activate(context: vscode.ExtensionContext): void {
           return;
         }
 
-        const fragmentHtml = markdownToOneNoteHtml(mdText, {
+        let fragmentHtml = markdownToOneNoteHtml(mdText, {
           baseDir,
           maxImageWidth: getMaxImageWidth(),
           locale: vscode.env.language,
         });
+        const mermaidResult = await replaceMermaidWithImages(fragmentHtml, mdText, {
+          locale: vscode.env.language,
+          baseDir,
+        });
+        fragmentHtml = mermaidResult.html;
         await writeOneNoteClipboard(fragmentHtml, mdText);
 
         vscode.window.setStatusBarMessage(
@@ -101,11 +107,16 @@ export function activate(context: vscode.ExtensionContext): void {
           return;
         }
 
-        const fragmentHtml = markdownToOneNoteHtml(mdText, {
+        let fragmentHtml = markdownToOneNoteHtml(mdText, {
           baseDir: getFallbackBaseDir(),
           maxImageWidth: getMaxImageWidth(),
           locale: vscode.env.language,
         });
+        const mermaidResult = await replaceMermaidWithImages(fragmentHtml, mdText, {
+          locale: vscode.env.language,
+          baseDir: getFallbackBaseDir(),
+        });
+        fragmentHtml = mermaidResult.html;
         await writeOneNoteClipboard(fragmentHtml, mdText);
 
         vscode.window.setStatusBarMessage(

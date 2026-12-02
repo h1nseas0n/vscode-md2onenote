@@ -14,6 +14,7 @@ Convert Markdown documents, editor selections, or clipboard text in VS Code into
 - **Local Image Resolution & Auto-Scaling**: Resolves relative image paths (e.g., `image/xxx.png`) and VS Code preview URLs into local `file:///` URIs, proportionally scaling oversized images down to `760px` (configurable via `md2onenote.maxImageWidth`).
 - **Styled Tables & Blockquote Callouts**: Renders clean borders, header shading, and zebra striping for Markdown tables; converts `> blockquotes` into light-blue callout boxes.
 - **Inline Math & Task Lists**: Formats common inline math expressions (such as `$O(N)$`, `$B \ll N$`, superscripts, and subscripts) and `- [ ]` / `- [x]` checkboxes, while preventing OneNote from tinting list bullets with inline code/bold styles.
+- **Mermaid Diagrams as Images**: Renders ` ```mermaid ` blocks to high-resolution PNG images (via `mermaid-cli`) and embeds them as pictures, matching VS Code's Markdown Preview. Uses your locally installed **Edge** or **Chrome** — no bundled browser. If rendering fails, the source block is preserved as a fallback.
 - **Clean Paste Without Source Footer**: Generates UTF-8 `CF_HTML` without `SourceURL`, so OneNote will not append `From: file:///...` at the bottom.
 
 ## Usage
@@ -62,6 +63,7 @@ Then switch to OneNote and press **`Ctrl + V`** to paste.
 - **本地图片自动解析与自适应缩放**：支持相对路径（如 `image/xxx.png`）与 VS Code 预览路径，自动转为本地 `file:///` 链接，超宽大图自动等比缩放到 `760px`（可在设置中调整 `md2onenote.maxImageWidth`）。
 - **数据表格 & 引用提示框**：自动渲染清晰细边框、浅灰表头与斑马纹；`> 引用` 自动转换为浅蓝底色提示框。
 - **行内公式与任务列表美化**：自动美化 `$O(N)$`、`$B \ll N$` 等常见数学符号与上下标，支持 `- [ ]` / `- [x]` 任务复选框，并修复 OneNote 列表项目符号被行内样式染色的问题。
+- **Mermaid 图表转图片**：自动把 ` ```mermaid ` 代码块渲染为高清 PNG 图片并作为图片嵌入，效果与 VS Code Markdown 预览一致。渲染使用本机已安装的 **Edge** 或 **Chrome**，不捆绑浏览器；若渲染失败则回退为源码框。
 - **干净无来源尾巴**：生成的 UTF-8 `CF_HTML` 不附带 `SourceURL`，粘贴到 OneNote 不会出现烦人的 `来自: file:///...`。
 
 ## 使用方式

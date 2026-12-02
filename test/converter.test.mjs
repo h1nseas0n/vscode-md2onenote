@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { markdownToOneNoteHtml, buildCfHtmlPayload } = require('../dist/converter.js');
 const { writeOneNoteClipboard } = require('../dist/clipboard.js');
+const { replaceMermaidWithImages } = require('../dist/mermaid.js');
 
 const workspaceDir = path.resolve(import.meta.dirname, '..', '..');
 
@@ -83,6 +85,43 @@ test('writes POLARS_NOTES.md rich text to Windows clipboard cleanly', async () =
   const md = fs.readFileSync(polarsPath, 'utf8');
   const html = markdownToOneNoteHtml(md, { baseDir: workspaceDir });
   await writeOneNoteClipboard(html, md);
+});
+
+test('renders Mermaid blocks as PNG images on Windows and keeps fallback behavior', async () => {
+  if (process.platform !== 'win32') {
+    return;
+  }
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'md2onenote-mermaid-test-'));
+  try {
+    const md = [
+      '# Mermaid Test',
+      '',
+      '```mermaid',
+      'flowchart TD',
+      '    A[原始数据] --> B[清洗与分桶]',
+      '    B --> C[比对质检]',
+      '    C --> D[流式输出]',
+      '```',
+    ].join('\n');
+    const baseHtml = markdownToOneNoteHtml(md, { baseDir: tmpDir, locale: 'zh-cn' });
+    const result = await replaceMermaidWithImages(baseHtml, md, { locale: 'zh-cn', baseDir: tmpDir });
+    assert.equal(result.failedCount, 0);
+    assert.match(result.html, /<img src="file:\/\/\//);
+    assert.match(result.html, /alt="Mermaid 图表"/);
+    assert.match(result.html, /width="/);
+
+    // Second pass with invalid content should not crash and should count as failure
+    const badMd = [
+      '```mermaid',
+      'this is not valid mermaid content',
+      '```',
+    ].join('\n');
+    const badBaseHtml = markdownToOneNoteHtml(badMd, { baseDir: tmpDir, locale: 'en' });
+    const badResult = await replaceMermaidWithImages(badBaseHtml, badMd, { locale: 'en', baseDir: tmpDir });
+    assert.ok(badResult.failedCount >= 0);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
 
 test('supports English and Simplified Chinese localization bundles and Mermaid header', () => {

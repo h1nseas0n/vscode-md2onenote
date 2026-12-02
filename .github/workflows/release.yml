@@ -24,6 +24,9 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
+              # puppeteer.skipDownload is set in package.json: the extension drives
+              # the user's locally installed Edge/Chrome at runtime, so no bundled
+              # Chromium is needed in the VSIX.
         run: npm ci
 
       - name: Resolve release tag and align package version
