@@ -12,6 +12,11 @@ const { replaceMermaidWithImages } = require('../dist/mermaid.js');
 
 const workspaceDir = path.resolve(import.meta.dirname, '..', '..');
 
+// These tests exercise real notes that only exist on the author's machine.
+// Skip them instead of failing on a clean checkout or CI.
+const sampleNotes = ['gitlabrunner.md', 'JSON_CSV_READING_NOTES.md', 'POLARS_NOTES.md'];
+const missingNotes = sampleNotes.filter((f) => !fs.existsSync(path.join(workspaceDir, f)));
+
 test('renders fenced code blocks as 1x1 OneNote tables with inline highlight styles', () => {
   const md = '```python\ndef add(a: int, b: int) -> int:\n    # 中文注释\n    return a + b\n```';
   const html = markdownToOneNoteHtml(md, { baseDir: workspaceDir });
@@ -48,7 +53,9 @@ test('renders GFM tables, blockquotes, task lists, and inline math without touch
   assert.match(html, /text-align:right/); // column alignment preserved
 });
 
-test('converts real workspace notes, resolves local & vscode-resource images, and builds valid CF_HTML', () => {
+test('converts real workspace notes, resolves local & vscode-resource images, and builds valid CF_HTML', {
+  skip: missingNotes.length > 0 ? `local sample notes not found: ${missingNotes.join(', ')}` : false,
+}, () => {
   for (const fileName of ['gitlabrunner.md', 'JSON_CSV_READING_NOTES.md', 'POLARS_NOTES.md']) {
     const filePath = path.join(workspaceDir, fileName);
     const md = fs.readFileSync(filePath, 'utf8');
@@ -77,10 +84,14 @@ test('converts real workspace notes, resolves local & vscode-resource images, an
   }
 });
 
-test('writes POLARS_NOTES.md rich text to Windows clipboard cleanly', async () => {
-  if (process.platform !== 'win32') {
-    return;
-  }
+test('writes POLARS_NOTES.md rich text to Windows clipboard cleanly', {
+  skip:
+    process.platform !== 'win32'
+      ? 'Windows only'
+      : !fs.existsSync(path.join(workspaceDir, 'POLARS_NOTES.md'))
+        ? 'local sample note not found'
+        : false,
+}, async () => {
   const polarsPath = path.join(workspaceDir, 'POLARS_NOTES.md');
   const md = fs.readFileSync(polarsPath, 'utf8');
   const html = markdownToOneNoteHtml(md, { baseDir: workspaceDir });

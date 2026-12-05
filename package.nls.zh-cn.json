@@ -1,6 +1,4 @@
 {
-  "ext.displayName": "Markdown to OneNote (富文本复制)",
-  "ext.description": "一键将 Markdown 文档、选中片段或剪贴板文本转换为专为 OneNote 桌面版优化的富文本（保留代码框高亮、表格边框、本地图片与公式）。",
   "cmd.copyEditor.title": "复制到 OneNote (富文本)",
   "cmd.copyClipboard.title": "转换剪贴板中的 Markdown 为富文本",
   "cmd.category": "Markdown -> OneNote",

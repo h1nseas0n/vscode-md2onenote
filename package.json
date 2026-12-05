@@ -1,10 +1,18 @@
 {
   "name": "md2onenote",
-  "displayName": "%ext.displayName%",
-  "description": "%ext.description%",
-  "version": "1.0.6",
-  "publisher": "local-tools",
+  "displayName": "Markdown to OneNote (Rich Text)",
+  "description": "Convert Markdown files, selections, or clipboard text into OneNote-optimized rich text (preserving syntax-highlighted code boxes, tables, local images, and inline math).",
+  "version": "1.0.7",
+  "publisher": "h1nseas0n",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/h1nseas0n/vscode-md2onenote.git"
+  },
+  "bugs": {
+    "url": "https://github.com/h1nseas0n/vscode-md2onenote/issues"
+  },
+  "homepage": "https://github.com/h1nseas0n/vscode-md2onenote#readme",
   "l10n": "./l10n",
   "icon": "images/icon.png",
   "engines": {
@@ -91,7 +99,7 @@
     "build:test": "esbuild src/converter.ts src/clipboard.ts src/mermaid.ts --bundle --outdir=dist --format=cjs --platform=node --target=node18",
     "test": "npm run build:test && node --test test/converter.test.mjs",
     "vscodeignore": "node scripts/gen-vscodeignore.mjs",
-    "package": "npm run vscodeignore && vsce package --allow-missing-repository --no-rewrite-relative-links"
+    "package": "npm run vscodeignore && vsce package --no-rewrite-relative-links"
   },
   "dependencies": {
     "@mermaid-js/mermaid-cli": "^11.12.0",

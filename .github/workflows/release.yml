@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release:
@@ -66,3 +67,7 @@ jobs:
             ### Quick Install / 快速安装
             - **EN**: Download **`${{ steps.artifact.outputs.vsix }}`** from **Assets** below → Open VS Code **Extensions (`Ctrl+Shift+X`)** → **`...`** → **`Install from VSIX...`**
             - **中文**：在下方 **Assets** 下载 **`${{ steps.artifact.outputs.vsix }}`** → 打开 VS Code **扩展 (`Ctrl+Shift+X`)** → 右上角 **`...`** → **`从 VSIX 安装...`**
+
+      - name: Publish to VS Code Marketplace
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: npx @vscode/vsce publish --oidc --packagePath "${{ steps.artifact.outputs.vsix }}"

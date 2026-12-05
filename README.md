@@ -1,10 +1,12 @@
 <h1 id="english">Markdown to OneNote (Rich Text)</h1>
 
+[![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/h1nseas0n.md2onenote?label=Marketplace&color=7719AA)](https://marketplace.visualstudio.com/items?itemName=h1nseas0n.md2onenote)
+[![Installs](https://img.shields.io/visual-studio-marketplace/i/h1nseas0n.md2onenote?label=Installs&color=0969da)](https://marketplace.visualstudio.com/items?itemName=h1nseas0n.md2onenote)
 [![Latest Release](https://img.shields.io/github/v/release/h1nseas0n/vscode-md2onenote?label=Release&color=7719AA)](https://github.com/h1nseas0n/vscode-md2onenote/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/h1nseas0n/vscode-md2onenote/total?label=Downloads&color=0969da)](https://github.com/h1nseas0n/vscode-md2onenote/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea043.svg)](https://github.com/h1nseas0n/vscode-md2onenote/blob/main/LICENSE)
 
-English · [中文](#zh-cn) · [📦 Download Latest .vsix](https://github.com/h1nseas0n/vscode-md2onenote/releases/latest)
+English · [中文](#zh-cn) · [🛒 Install from Marketplace](https://marketplace.visualstudio.com/items?itemName=h1nseas0n.md2onenote) · [📦 Download Latest .vsix](https://github.com/h1nseas0n/vscode-md2onenote/releases/latest)
 
 Convert Markdown documents, editor selections, or clipboard text in VS Code into **OneNote Desktop**-optimized rich text (`CF_HTML`) with one click. Runs 100% locally and offline—no administrator privileges or external tools required. Menus, commands, and notifications automatically follow your VS Code display language (**English** and **简体中文**).
 
@@ -35,13 +37,14 @@ Then switch to OneNote and press **`Ctrl + V`** to paste.
 
 ## Installation & Development
 
+- **Install from Marketplace**: Open the **Extensions** view (`Ctrl + Shift + X`), search for **Markdown to OneNote (Rich Text)**, then click **Install** — or open the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=h1nseas0n.md2onenote).
 - **Install from VSIX**: Download the latest `.vsix` from [**GitHub Releases**](https://github.com/h1nseas0n/vscode-md2onenote/releases/latest), then open **Extensions (`Ctrl + Shift + X`)** -> **`...`** -> **`Install from VSIX...`** and select the file.
 - **Build & Package**:
   ```powershell
   npm test          # Run unit tests
   npm run package   # Bundle and package into .vsix
   ```
-- **Automated Release (GitHub Actions)**: Push a version tag (e.g. `git tag v1.0.4 && git push --tags`) or trigger the **Release VSIX** workflow in GitHub Actions to automatically build and attach the `.vsix` to a new GitHub Release.
+- **Automated Release (GitHub Actions)**: Push a version tag (e.g. `git tag v1.0.7 && git push --tags`) or trigger the **Release VSIX** workflow in GitHub Actions to automatically build the `.vsix`, attach it to a new GitHub Release, and publish to the VS Code Marketplace via Trusted Publishing (OIDC).
 
 <br>
 
@@ -49,11 +52,13 @@ Then switch to OneNote and press **`Ctrl + V`** to paste.
 
 <h1 id="zh-cn">Markdown to OneNote (富文本复制)</h1>
 
+[![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/h1nseas0n.md2onenote?label=Marketplace&color=7719AA)](https://marketplace.visualstudio.com/items?itemName=h1nseas0n.md2onenote)
+[![Installs](https://img.shields.io/visual-studio-marketplace/i/h1nseas0n.md2onenote?label=Installs&color=0969da)](https://marketplace.visualstudio.com/items?itemName=h1nseas0n.md2onenote)
 [![Latest Release](https://img.shields.io/github/v/release/h1nseas0n/vscode-md2onenote?label=Release&color=7719AA)](https://github.com/h1nseas0n/vscode-md2onenote/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/h1nseas0n/vscode-md2onenote/total?label=Downloads&color=0969da)](https://github.com/h1nseas0n/vscode-md2onenote/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea043.svg)](https://github.com/h1nseas0n/vscode-md2onenote/blob/main/LICENSE)
 
-[English](#english) · 中文 · [📦 下载最新 .vsix 安装包](https://github.com/h1nseas0n/vscode-md2onenote/releases/latest)
+[English](#english) · 中文 · [🛒 从扩展市场安装](https://marketplace.visualstudio.com/items?itemName=h1nseas0n.md2onenote) · [📦 下载最新 .vsix 安装包](https://github.com/h1nseas0n/vscode-md2onenote/releases/latest)
 
 一键将 VS Code 中的 Markdown 文档、选中片段或剪贴板文本转换为专为 **Windows 桌面版 OneNote** 优化的富文本（`CF_HTML`）。纯本地离线转换，无需管理员权限，无需安装第三方外部工具。插件菜单、命令与提示信息自动跟随 VS Code 界面语言（支持 **English** 与 **简体中文**）。
 
@@ -84,13 +89,14 @@ Then switch to OneNote and press **`Ctrl + V`** to paste.
 
 ## 安装与开发
 
+- **从扩展市场安装**：打开 **扩展 (`Ctrl + Shift + X`)**，搜索 **Markdown to OneNote**，点击 **安装**；或直接打开[市场页面](https://marketplace.visualstudio.com/items?itemName=h1nseas0n.md2onenote)。
 - **从 VSIX 安装**：前往 [**GitHub Releases**](https://github.com/h1nseas0n/vscode-md2onenote/releases/latest) 下载最新 `.vsix` 文件，打开 VS Code **扩展 (`Ctrl + Shift + X`)** -> 右上角 **`...`** -> **`从 VSIX 安装...`** 即可。
 - **构建与打包**：
   ```powershell
   npm test          # 运行单元测试
   npm run package   # 编译并打包生成 .vsix
   ```
-- **自动发版（GitHub Actions）**：推送版本标签（例如 `git tag v1.0.4 && git push --tags`）或在 GitHub Actions 页面手动触发 **Release VSIX** 工作流，即可自动编译打包 `.vsix` 并发布到 GitHub Releases。
+- **自动发版（GitHub Actions）**：推送版本标签（例如 `git tag v1.0.7 && git push --tags`）或在 GitHub Actions 页面手动触发 **Release VSIX** 工作流，即可自动编译打包、发布 GitHub Release，并通过 Trusted Publishing (OIDC) 同步上架 VS Code 扩展市场。
 
 [↑ Back to English](#english)
 

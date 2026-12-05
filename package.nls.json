@@ -1,6 +1,4 @@
 {
-  "ext.displayName": "Markdown to OneNote (Rich Text)",
-  "ext.description": "Convert Markdown files, selections, or clipboard text into OneNote-optimized rich text (preserving syntax-highlighted code boxes, tables, local images, and inline math).",
   "cmd.copyEditor.title": "Copy to OneNote (Rich Text)",
   "cmd.copyClipboard.title": "Convert Clipboard Markdown to Rich Text",
   "cmd.category": "Markdown -> OneNote",
