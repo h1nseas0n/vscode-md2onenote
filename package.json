@@ -2,7 +2,7 @@
   "name": "md2onenote",
   "displayName": "Markdown to OneNote (Rich Text)",
   "description": "Convert Markdown files, selections, or clipboard text into OneNote-optimized rich text (preserving syntax-highlighted code boxes, tables, local images, and inline math).",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "publisher": "h1nseas0n",
   "license": "MIT",
   "repository": {

@@ -10,6 +10,8 @@ English · [中文](#zh-cn) · [🛒 Install from Marketplace](https://marketpla
 
 Convert Markdown documents, editor selections, or clipboard text in VS Code into **OneNote Desktop**-optimized rich text (`CF_HTML`) with one click. Runs 100% locally and offline—no administrator privileges or external tools required. Menus, commands, and notifications automatically follow your VS Code display language (**English** and **简体中文**).
 
+![Demo: copy Markdown in VS Code and paste it into OneNote](https://raw.githubusercontent.com/h1nseas0n/vscode-md2onenote/main/images/demo.gif)
+
 ## Key Features
 
 - **Boxed Syntax-Highlighted Code Blocks**: Wraps fenced code blocks in a `1×1` light-gray table cell (solving OneNote's limitation of stripping `<pre>` backgrounds) with built-in `highlight.js` inline syntax highlighting and `Consolas + Microsoft YaHei` hybrid fonts.
@@ -61,6 +63,8 @@ Then switch to OneNote and press **`Ctrl + V`** to paste.
 [English](#english) · 中文 · [🛒 从扩展市场安装](https://marketplace.visualstudio.com/items?itemName=h1nseas0n.md2onenote) · [📦 下载最新 .vsix 安装包](https://github.com/h1nseas0n/vscode-md2onenote/releases/latest)
 
 一键将 VS Code 中的 Markdown 文档、选中片段或剪贴板文本转换为专为 **Windows 桌面版 OneNote** 优化的富文本（`CF_HTML`）。纯本地离线转换，无需管理员权限，无需安装第三方外部工具。插件菜单、命令与提示信息自动跟随 VS Code 界面语言（支持 **English** 与 **简体中文**）。
+
+![演示：在 VS Code 中复制 Markdown，粘贴到 OneNote](https://raw.githubusercontent.com/h1nseas0n/vscode-md2onenote/main/images/demo.gif)
 
 ## 核心特性
 
