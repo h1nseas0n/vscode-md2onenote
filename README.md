@@ -23,7 +23,7 @@ Convert Markdown documents, editor selections, or clipboard text in VS Code into
 
 ## Usage
 
-1. **Editor Title Bar Button**: Open any `.md` file and click the purple **OneNote icon** in the top-right editor toolbar.
+1. **Editor Title Bar Button**: Click the purple **OneNote icon** in the top-right toolbar. Custom editors such as Office Viewer’s Markdown Editor copy the entire `.md` or `.markdown` file. Save first if the editor keeps changes outside VS Code’s text document.
 2. **Copy Selection or Full Document**: Select any section in a `.md` editor (or leave unselected for the entire file) -> **Right-click -> `Copy to OneNote (Rich Text)`**.
 3. **Keyboard Shortcut**: Press **`Ctrl + Alt + C`** (`Cmd + Alt + C` on macOS) inside a `.md` editor.
 4. **Explorer Context Menu**: Right-click any `.md` file in the Explorer sidebar -> **`Copy to OneNote (Rich Text)`**.
@@ -77,7 +77,7 @@ Then switch to OneNote and press **`Ctrl + V`** to paste.
 
 ## 使用方式
 
-1. **编辑器右上角按钮**：打开任意 `.md` 文件，点击右上角紫色的 **OneNote 图标按钮**。
+1. **编辑器右上角按钮**：点击右上角紫色的 **OneNote 图标按钮**。使用 Office Viewer 的 Markdown Editor 等自定义编辑器时，默认复制 `.md` 或 `.markdown` 全文。如果编辑器未将修改同步到 VS Code 文本文档，请先保存。
 2. **局部选中或全文复制**：在 `.md` 编辑器中框选任意段落/表格/代码（未选中时默认复制全文） -> **右键 -> `复制到 OneNote (富文本)`**。
 3. **快捷键**：在 `.md` 文件中按 **`Ctrl + Alt + C`**（macOS 为 `Cmd + Alt + C`）。
 4. **资源管理器右键**：在左侧文件树直接右键 `.md` 文件 -> **`复制到 OneNote (富文本)`**。

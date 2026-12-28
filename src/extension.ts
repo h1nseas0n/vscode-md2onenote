@@ -1,4 +1,3 @@
-import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
 import { DEFAULT_MAX_IMAGE_WIDTH, markdownToOneNoteHtml } from './converter';
@@ -34,15 +33,16 @@ export function activate(context: vscode.ExtensionContext): void {
         let baseDir = getFallbackBaseDir();
         let label = '';
 
-        // Triggered from Explorer right-click on a .md file that isn't the active editor
-        if (
-          resourceUri &&
-          resourceUri.scheme === 'file' &&
-          (!activeEditor || activeEditor.document.uri.fsPath !== resourceUri.fsPath)
-        ) {
-          mdText = await fs.readFile(resourceUri.fsPath, 'utf8');
-          baseDir = path.dirname(resourceUri.fsPath);
-          label = path.basename(resourceUri.fsPath);
+        const input = vscode.window.tabGroups.activeTabGroup.activeTab?.input;
+        const customUri = input instanceof vscode.TabInputCustom && /\.(md|markdown)$/i.test(input.uri.path)
+          ? input.uri
+          : undefined;
+        const target = resourceUri ?? customUri;
+        if (target && (customUri || target.toString() !== activeEditor?.document.uri.toString())) {
+          const doc = await vscode.workspace.openTextDocument(target);
+          mdText = doc.getText();
+          baseDir = path.dirname(target.fsPath);
+          label = path.basename(target.fsPath);
         } else if (activeEditor) {
           const doc = activeEditor.document;
           if (doc.uri.scheme === 'file') {

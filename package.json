@@ -54,7 +54,7 @@
       "editor/title": [
         {
           "command": "md2onenote.copyEditor",
-          "when": "editorLangId == markdown",
+          "when": "editorLangId == markdown || resourceExtname == .md || resourceExtname == .markdown",
           "group": "navigation@1"
         }
       ],
